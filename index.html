@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 68 - Configuración package.json</title>
+    <style>
+        body { font-family: sans-serif; padding: 24px; }
+        pre { background: #f3f4f6; padding: 14px; border-radius: 8px; }
+        button { padding: 8px 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Ejercicio 68: Estructura package.json y Script start</h1>
+    <pre id="pkg-json"></pre>
+    <button id="btnStart">Ejecutar script "start"</button>
+    <p id="salida-start"></p>
+
+    <script>
+        const packageConfig = {
+            name: "ejercicio-68-proyecto",
+            version: "1.0.0",
+            main: "index.js",
+            scripts: {
+                start: "node index.js"
+            }
+        };
+
+        document.getElementById("pkg-json").textContent = JSON.stringify(packageConfig, null, 2);
+
+        document.getElementById("btnStart").addEventListener("click", () => {
+            const salida = `Ejecutando "${packageConfig.scripts.start}" desde el script "start"...`;
+            document.getElementById("salida-start").textContent = salida;
+            console.log(salida);
+        });
+    </script>
+</body>
+</html>
